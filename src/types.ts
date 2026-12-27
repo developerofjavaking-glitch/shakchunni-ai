@@ -29,26 +29,26 @@ export const STARTER_PROMPTS: StarterPrompt[] = [
   {
     id: "roast",
     title: "Roast my friend gently",
-    subtitle: "Lighthearted funny banter in Banglish",
-    prompt: "Amar ekta friend khub lazy, sara din ghumay. Oke niye ekta funny gentle roast dao Banglish e!",
+    subtitle: "Lighthearted funny banter in Bangla",
+    prompt: "আমার একটা বন্ধু খুব অলস, সারাদিন ঘুমায়। ওকে নিয়ে একটা মজার হালকা রোস্ট দাও!",
   },
   {
     id: "intro",
     title: "Introduce yourself",
-    subtitle: "Ask who Shakchunni Ai really is",
-    prompt: "Hey Shakchunni Ai! Tumi ke ar amader group e ki ki fun korte paro?",
+    subtitle: "Ask who Cat really is",
+    prompt: "হাই Cat! তুমি কে আর আমাদের সাথে কী কী মজা করতে পারো?",
   },
   {
     id: "riddle",
     title: "Tell a clever riddle",
     subtitle: "A quick brain teaser to challenge friends",
-    prompt: "Amake ekta tricky kintu mojar dhandha (riddle) bolo, ami amar friend der jiggesh korbo.",
+    prompt: "আমাকে একটা ট্রিকি কিন্তু মজার ধাঁধা বলো, আমি আমার বন্ধুদের জিজ্ঞেস করবো।",
   },
   {
     id: "debate",
     title: "Settle a classic debate",
     subtitle: "Biriyani vs Pizza — pick one side",
-    prompt: "Biriyani naki Pizza — kon ta best? Strong argument diye ekta side nao!",
+    prompt: "বিরিয়ানি নাকি পিজ্জা — কোনটা সেরা? দারুণ যুক্তি দিয়ে একটা দিক বেছে নাও!",
   },
 ];
 

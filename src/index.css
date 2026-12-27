@@ -58,8 +58,134 @@
   animation: caretPulse 0.9s ease-in-out infinite;
 }
 
+/* Animated Cat Logo keyframes (compositor-only transforms) */
+@keyframes catFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-1.2px) rotate(-1.5deg);
+  }
+  75% {
+    transform: translateY(0.8px) rotate(1.5deg);
+  }
+}
+
+@keyframes catThinkBob {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-2.4px) scale(1.04);
+  }
+}
+
+@keyframes catBlink {
+  0%, 42%, 46%, 88%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  44%, 90% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes catEarLeft {
+  0%, 72%, 82%, 100% {
+    transform: rotate(0deg);
+  }
+  75% {
+    transform: rotate(-8deg);
+  }
+  79% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes catEarRight {
+  0%, 34%, 44%, 100% {
+    transform: rotate(0deg);
+  }
+  37% {
+    transform: rotate(8deg);
+  }
+  41% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes catWhiskerWiggle {
+  0%, 60%, 74%, 100% {
+    transform: rotate(0deg);
+  }
+  64% {
+    transform: rotate(-3deg);
+  }
+  70% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes catSparkle {
+  0%, 100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.82);
+  }
+}
+
+.cat-logo-head {
+  transform-origin: 50% 60%;
+  animation: catFloat 4.2s ease-in-out infinite;
+}
+
+.cat-logo-thinking .cat-logo-head {
+  animation: catThinkBob 0.85s ease-in-out infinite;
+}
+
+.cat-logo-eye {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: catBlink 4.8s ease-in-out infinite;
+}
+
+.cat-logo-ear-left {
+  transform-origin: 28px 34px;
+  animation: catEarLeft 5.4s ease-in-out infinite;
+}
+
+.cat-logo-ear-right {
+  transform-origin: 72px 34px;
+  animation: catEarRight 6.2s ease-in-out infinite;
+}
+
+.cat-logo-whiskers-left {
+  transform-origin: 28px 59px;
+  animation: catWhiskerWiggle 4.5s ease-in-out infinite;
+}
+
+.cat-logo-whiskers-right {
+  transform-origin: 72px 59px;
+  animation: catWhiskerWiggle 4.5s ease-in-out infinite reverse;
+}
+
+.cat-logo-sparkle {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: catSparkle 2.4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .streaming-dot {
+  .streaming-dot,
+  .cat-logo-head,
+  .cat-logo-eye,
+  .cat-logo-ear-left,
+  .cat-logo-ear-right,
+  .cat-logo-whiskers-left,
+  .cat-logo-whiskers-right,
+  .cat-logo-sparkle {
     animation: none;
   }
 }

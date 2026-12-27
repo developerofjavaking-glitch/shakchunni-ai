@@ -11,7 +11,7 @@ import {
 import { Sidebar } from "./components/Sidebar";
 import { MessageItem } from "./components/MessageItem";
 import { Composer } from "./components/Composer";
-import { ShakchunniLogo } from "./components/ShakchunniLogo";
+import { CatLogo } from "./components/CatLogo";
 
 const STORAGE_KEY_CHATS = "shakchunni_chats_v1";
 const STORAGE_KEY_ACTIVE_CHAT = "shakchunni_active_chat_v1";
@@ -189,7 +189,7 @@ export default function App() {
         });
 
         if (!res.ok) {
-          let errText = "Could not reach Shakchunni Ai. Please try again.";
+          let errText = "Could not reach Cat. Please try again.";
           try {
             const errJson = (await res.json()) as { error?: string };
             if (errJson.error) errText = errJson.error;
@@ -479,11 +479,11 @@ export default function App() {
               type="button"
               onClick={handleNewChat}
               className="flex items-center gap-2.5 rounded-lg px-2 py-1.5 hover:bg-[#f0f0f0] dark:hover:bg-[#2f2f2f] transition-colors whitespace-nowrap shrink-0"
-              title="Shakchunni Ai"
+              title="Cat"
             >
-              {!sidebarOpen && <ShakchunniLogo size={26} />}
+              {!sidebarOpen && <CatLogo size={28} />}
               <span className="text-[16px] font-semibold tracking-[-0.015em] text-[#0d0d0d] dark:text-[#ececec]">
-                Shakchunni Ai
+                Cat
               </span>
             </button>
           </div>
@@ -527,7 +527,7 @@ export default function App() {
         >
           {!activeChat || activeChat.messages.length === 0 ? (
             <div className="mx-auto flex min-h-full w-full max-w-2xl flex-col items-center justify-center py-10">
-              <ShakchunniLogo size={54} className="mb-5" />
+              <CatLogo size={68} className="mb-5" />
               <h1 className="mb-8 text-center text-[26px] sm:text-[30px] font-semibold tracking-[-0.02em] text-[#0d0d0d] dark:text-[#ececec] [text-wrap:balance]">
                 What&apos;s on your mind today?
               </h1>

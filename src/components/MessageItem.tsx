@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AlertCircle, Check, Copy, RotateCcw } from "lucide-react";
 import { type ChatMessage } from "../types";
-import { ShakchunniLogo } from "./ShakchunniLogo";
+import { CatLogo } from "./CatLogo";
 import { MarkdownContent } from "./MarkdownContent";
 
 interface MessageItemProps {
@@ -46,7 +46,7 @@ export function MessageItem({
   return (
     <div className="group flex w-full items-start gap-3.5 sm:gap-4">
       <div className="pt-0.5">
-        <ShakchunniLogo size={30} />
+        <CatLogo size={30} isThinking={isStreamingHere} />
       </div>
 
       <div className="min-w-0 flex-1">
@@ -69,7 +69,7 @@ export function MessageItem({
             </div>
           </div>
         ) : message.content.length === 0 && isStreamingHere ? (
-          <div className="flex h-7 items-center" aria-label="Shakchunni Ai is replying">
+          <div className="flex h-7 items-center" aria-label="Cat is replying">
             <span className="streaming-dot inline-block h-3.5 w-3.5 rounded-full bg-[#0d0d0d] dark:bg-[#ececec]" />
           </div>
         ) : (

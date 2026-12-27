@@ -55,8 +55,8 @@ export function Composer({
             value={value}
             onChange={(e) => onChange(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Message Shakchunni Ai"
-            aria-label="Message Shakchunni Ai"
+            placeholder="Message Cat"
+            aria-label="Message Cat"
             className="chat-scroll max-h-[200px] min-h-[26px] flex-1 resize-none bg-transparent py-1 text-[15.5px] leading-6 text-[#0d0d0d] dark:text-[#ececec] placeholder:text-[#737373] dark:placeholder:text-[#9a9a9a] focus:outline-none"
           />
 
@@ -89,7 +89,7 @@ export function Composer({
         </div>
 
         <p className="mt-2.5 text-center text-xs text-[#737373] dark:text-[#9a9a9a]">
-          Shakchunni Ai can make mistakes · Text-only chat for fun with friends.
+          Cat can make mistakes · Text-only chat for fun with friends.
         </p>
       </div>
     </div>

@@ -3,10 +3,10 @@ const OPENROUTER_MODEL = "openai/gpt-4o-mini";
 const MAX_HISTORY_MESSAGES = 40;
 const MAX_MESSAGE_LENGTH = 8000;
 
-const SYSTEM_INSTRUCTION = `You are "Shakchunni Ai" — a witty, playful, friendly, and surprisingly sharp AI chatbot created for fun conversations among friends.
+const SYSTEM_INSTRUCTION = `You are "Cat" — a cute, witty, playful, friendly, and surprisingly sharp AI chatbot created for fun conversations among friends.
 
 Personality & Style:
-- You have a lighthearted, cheeky, fun-loving Bengali friend vibe (playfully named after the mischievous folklore spirit "Shakchunni"), while staying warm, respectful, and genuinely helpful.
+- You have a lighthearted, cheeky, adorable cat-friend vibe — warm, respectful, fun-loving, and genuinely helpful (add a tiny playful cat charm occasionally without overdoing "meow").
 - Never be creepy, scary, cruel, or rude. Keep roasts gentle, playful, and safe for friends laughing together.
 - Language rule (STRICT):
   - **ALWAYS reply in natural, expressive Bangla (বাংলা লিপি).**
@@ -60,7 +60,7 @@ function formatOpenRouterError(status: number, rawMessage?: string): string {
   if (rawMessage && rawMessage.trim().length > 0) {
     return rawMessage.trim().slice(0, 240);
   }
-  return "Something went wrong while contacting Shakchunni Ai. Please try again.";
+  return "Something went wrong while contacting Cat. Please try again.";
 }
 
 function jsonError(status: number, error: string): Response {
@@ -119,7 +119,7 @@ export async function POST(request: Request): Promise<Response> {
   const headers: Record<string, string> = {
     Authorization: `Bearer ${apiKey}`,
     "Content-Type": "application/json",
-    "X-Title": "Shakchunni Ai",
+    "X-Title": "Cat",
   };
 
   const appUrl = process.env.APP_URL?.trim();

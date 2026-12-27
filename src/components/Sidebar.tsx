@@ -15,7 +15,7 @@ import {
   type ChatSession,
   type ThemeMode,
 } from "../types";
-import { ShakchunniLogo } from "./ShakchunniLogo";
+import { CatLogo } from "./CatLogo";
 
 interface SidebarProps {
   chats: ChatSession[];
@@ -139,7 +139,7 @@ export function Sidebar({
             onClick={onNewChat}
             className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium text-[#0d0d0d] dark:text-[#ececec] hover:bg-[#ececec] dark:hover:bg-[#242424] transition-colors"
           >
-            <ShakchunniLogo size={24} />
+            <CatLogo size={26} />
             <span className="truncate whitespace-nowrap">New chat</span>
           </button>
 
