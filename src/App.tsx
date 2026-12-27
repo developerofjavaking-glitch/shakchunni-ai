@@ -13,9 +13,9 @@ import { MessageItem } from "./components/MessageItem";
 import { Composer } from "./components/Composer";
 import { CatLogo } from "./components/CatLogo";
 
-const STORAGE_KEY_CHATS = "shakchunni_chats_v1";
-const STORAGE_KEY_ACTIVE_CHAT = "shakchunni_active_chat_v1";
-const STORAGE_KEY_THEME = "shakchunni_theme";
+const STORAGE_KEY_CHATS = "cat_chats_v1";
+const STORAGE_KEY_ACTIVE_CHAT = "cat_active_chat_v1";
+const STORAGE_KEY_THEME = "cat_theme";
 
 function loadInitialChats(): ChatSession[] {
   try {
@@ -481,7 +481,7 @@ export default function App() {
               className="flex items-center gap-2.5 rounded-lg px-2 py-1.5 hover:bg-[#f0f0f0] dark:hover:bg-[#2f2f2f] transition-colors whitespace-nowrap shrink-0"
               title="Cat"
             >
-              {!sidebarOpen && <CatLogo size={28} />}
+              <CatLogo size={28} isThinking={isStreaming} />
               <span className="text-[16px] font-semibold tracking-[-0.015em] text-[#0d0d0d] dark:text-[#ececec]">
                 Cat
               </span>

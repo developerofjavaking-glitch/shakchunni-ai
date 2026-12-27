@@ -13,7 +13,7 @@ Powered by **OpenRouter (`openai/gpt-4o-mini`)** with real-time streaming respon
 - **Strictly Text-Only**: No file upload, attachment, or image-generation buttons anywhere in the interface.
 - **Always Replies in Bangla**: Understands Bangla, Banglish, and English inputs, and responds naturally in expressive **বাংলা** (never Banglish), warmly addressing the user as **Miss Queen Raisa 👑** in natural conversation without repeating canned lines.
 - **Persistent Chat Memory (`localStorage`)**:
-  - Conversations (`shakchunni_chats_v1`), active open chat (`shakchunni_active_chat_v1`), and theme (`shakchunni_theme`) are saved automatically in browser `localStorage` (existing saved chats are preserved!).
+  - Conversations (`cat_chats_v1`), active open chat (`cat_active_chat_v1`), and theme (`cat_theme`) are saved automatically in browser `localStorage`.
   - Reloading the page restores your active chat right where you left off.
   - Up to **40 recent messages** are sent to `openai/gpt-4o-mini` on every turn for continuous context.
   - Search chats, rename conversations inline, delete individual chats, or clear all history.

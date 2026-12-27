@@ -1,6 +1,6 @@
 {
-  "name": "Shakchunni Ai",
-  "description": "A fun, text-only AI chatbot with a clean ChatGPT-style interface for chatting in English, Bangla, and Banglish.",
+  "name": "Cat",
+  "description": "Chat live with Cat in natural Bangla. A cute, playful, fast, text-only AI assistant made for fun conversations with friends.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

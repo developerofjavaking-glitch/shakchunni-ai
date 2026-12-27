@@ -140,7 +140,10 @@ export function Sidebar({
             className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium text-[#0d0d0d] dark:text-[#ececec] hover:bg-[#ececec] dark:hover:bg-[#242424] transition-colors"
           >
             <CatLogo size={26} />
-            <span className="truncate whitespace-nowrap">New chat</span>
+            <span className="truncate whitespace-nowrap font-semibold">Cat</span>
+            <span className="ml-auto text-xs font-normal text-[#737373] dark:text-[#8e8e8e] whitespace-nowrap">
+              New chat
+            </span>
           </button>
 
           <div className="relative flex items-center px-1 pt-1">
