@@ -580,7 +580,7 @@ export default function App() {
             }}
             aria-label="Scroll to bottom"
             title="Scroll to bottom"
-            className="absolute bottom-[108px] left-1/2 z-10 flex h-9 w-9 -translate-x-1/2 items-center justify-center rounded-full border border-[#d9d9d9] dark:border-[#3d3d3d] bg-white dark:bg-[#2a2a2a] text-[#3d3d3d] dark:text-[#ececec] shadow-sm hover:bg-[#f4f4f4] dark:hover:bg-[#343434] transition-colors"
+            className="absolute bottom-[126px] sm:bottom-[108px] left-1/2 z-10 flex h-9 w-9 -translate-x-1/2 items-center justify-center rounded-full border border-[#d9d9d9] dark:border-[#3d3d3d] bg-white dark:bg-[#2a2a2a] text-[#3d3d3d] dark:text-[#ececec] shadow-sm hover:bg-[#f4f4f4] dark:hover:bg-[#343434] transition-colors"
           >
             <ChevronDown className="h-4 w-4" />
           </button>
