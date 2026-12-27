@@ -77,6 +77,7 @@ export default function App() {
   const [showScrollBottom, setShowScrollBottom] = useState(false);
 
   const abortControllerRef = useRef<AbortController | null>(null);
+  const typingTimerRef = useRef<number | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const stickToBottomRef = useRef(true);
 
@@ -138,13 +139,31 @@ export default function App() {
     setShowScrollBottom(!nearBottom && el.scrollHeight > el.clientHeight + 120);
   };
 
+  const clearTypingTimer = useCallback(() => {
+    if (typingTimerRef.current !== null) {
+      window.clearTimeout(typingTimerRef.current);
+      typingTimerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      clearTypingTimer();
+      if (abortControllerRef.current) {
+        abortControllerRef.current.abort();
+        abortControllerRef.current = null;
+      }
+    };
+  }, [clearTypingTimer]);
+
   const stopStreaming = useCallback(() => {
+    clearTypingTimer();
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
       abortControllerRef.current = null;
     }
     setStreamingInfo(null);
-  }, []);
+  }, [clearTypingTimer]);
 
   const streamAssistantReply = useCallback(
     async (
@@ -152,6 +171,7 @@ export default function App() {
       assistantMessageId: string,
       historyForApi: Array<{ role: "user" | "assistant"; content: string }>
     ) => {
+      clearTypingTimer();
       if (abortControllerRef.current) {
         abortControllerRef.current.abort();
       }
@@ -159,6 +179,10 @@ export default function App() {
       abortControllerRef.current = controller;
       setStreamingInfo({ chatId, messageId: assistantMessageId });
       stickToBottomRef.current = true;
+
+      const reduceMotion =
+        typeof window !== "undefined" &&
+        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
       const updateAssistant = (
         updater: (prev: ChatMessage) => ChatMessage
@@ -176,6 +200,90 @@ export default function App() {
           })
         );
       };
+
+      // Word-by-word typing animation buffer so bursts never dump all at once.
+      let pending = "";
+      let displayed = "";
+      let networkDone = false;
+      let stopped = false;
+
+      const finishStreaming = () => {
+        clearTypingTimer();
+        if (abortControllerRef.current === controller) {
+          abortControllerRef.current = null;
+          setStreamingInfo(null);
+        }
+      };
+
+      const popNextWord = (): string => {
+        if (!pending) return "";
+        if (reduceMotion) {
+          const all = pending;
+          pending = "";
+          return all;
+        }
+        // Preserve leading whitespace/newlines cleanly.
+        const leadingWs = pending.match(/^(\s+)/);
+        if (leadingWs) {
+          const chunk = leadingWs[1];
+          pending = pending.slice(chunk.length);
+          return chunk;
+        }
+        // Emit one complete word + trailing whitespace if ready.
+        const completeWord = pending.match(/^(\S+\s+)/);
+        if (completeWord) {
+          const chunk = completeWord[1];
+          pending = pending.slice(chunk.length);
+          return chunk;
+        }
+        // Flush final trailing word once the network stream ends or token gets long (e.g. URL).
+        if (networkDone || pending.length >= 28) {
+          const word = pending;
+          pending = "";
+          return word;
+        }
+        return "";
+      };
+
+      const scheduleTick = () => {
+        if (stopped || typingTimerRef.current !== null) return;
+        const delay = pending.length > 200 ? 22 : 48;
+        typingTimerRef.current = window.setTimeout(() => {
+          typingTimerRef.current = null;
+          if (stopped || abortControllerRef.current !== controller) return;
+
+          const chunk = popNextWord();
+          if (chunk) {
+            displayed += chunk;
+            const snapshot = displayed;
+            updateAssistant((m) => ({ ...m, content: snapshot }));
+          }
+
+          if (pending.length > 0 && (networkDone || /^(\s|\S+\s)/.test(pending) || pending.length >= 28)) {
+            scheduleTick();
+          } else if (networkDone && pending.length === 0) {
+            finishStreaming();
+          }
+        }, delay);
+      };
+
+      const enqueueDelta = (text: string) => {
+        if (!text || stopped) return;
+        pending += text;
+        if (reduceMotion) {
+          displayed += pending;
+          pending = "";
+          const snapshot = displayed;
+          updateAssistant((m) => ({ ...m, content: snapshot }));
+          return;
+        }
+        scheduleTick();
+      };
+
+      controller.signal.addEventListener("abort", () => {
+        stopped = true;
+        clearTypingTimer();
+      });
 
       try {
         const res = await fetch("/api/chat", {
@@ -197,6 +305,7 @@ export default function App() {
             // Keep default message
           }
           updateAssistant((m) => ({ ...m, error: errText }));
+          finishStreaming();
           return;
         }
 
@@ -206,16 +315,16 @@ export default function App() {
             ...m,
             error: "Streaming response was empty. Please try again.",
           }));
+          finishStreaming();
           return;
         }
 
         const decoder = new TextDecoder();
         let buffer = "";
-        let accumulated = "";
 
         while (true) {
           const { done, value } = await reader.read();
-          if (done) break;
+          if (done || stopped) break;
 
           buffer += decoder.decode(value, { stream: true });
           const parts = buffer.split("\n\n");
@@ -238,37 +347,47 @@ export default function App() {
             }
 
             if (event.type === "delta" && typeof event.text === "string") {
-              accumulated += event.text;
-              const snapshot = accumulated;
-              updateAssistant((m) => ({ ...m, content: snapshot }));
+              enqueueDelta(event.text);
             } else if (event.type === "error") {
+              stopped = true;
+              clearTypingTimer();
+              pending = "";
               updateAssistant((m) => ({
                 ...m,
                 error:
                   event.message ||
                   "Something went wrong. Please try again.",
               }));
+              finishStreaming();
               return;
             }
+          }
+        }
+
+        if (!stopped) {
+          networkDone = true;
+          if (pending.length === 0) {
+            finishStreaming();
+          } else {
+            scheduleTick();
           }
         }
       } catch (err) {
         if (err instanceof DOMException && err.name === "AbortError") {
           return;
         }
+        stopped = true;
+        clearTypingTimer();
+        pending = "";
         updateAssistant((m) => ({
           ...m,
           error:
             "Connection interrupted. Please check your connection and try again.",
         }));
-      } finally {
-        if (abortControllerRef.current === controller) {
-          abortControllerRef.current = null;
-          setStreamingInfo(null);
-        }
+        finishStreaming();
       }
     },
-    []
+    [clearTypingTimer]
   );
 
   const sendMessage = useCallback(
